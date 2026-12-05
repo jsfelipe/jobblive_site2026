@@ -4,6 +4,27 @@ import React, { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 // Lista de estados (UF) do Brasil
+const AREAS_EMPRESA = [
+  { value: "agencia_marketing", label: "Agência de marketing" },
+  { value: "agencia_live_marketing", label: "Agência de live marketing" },
+  { value: "produtora_eventos", label: "Produtora de eventos" },
+  { value: "outros", label: "Outros" },
+];
+
+const NECESSIDADES = [
+  { value: "orcamentos", label: "Orçamentos e propostas" },
+  { value: "financeiro", label: "Controle Financeiro Integrado ao Orçamento" },
+  { value: "tarefas", label: "Equipe e tarefas" },
+  { value: "fornecedores", label: "Fornecedores e prestadores" },
+];
+
+const CONTROLES_ATUAIS = [
+  { value: "planilha", label: "Planilha" },
+  { value: "outro_sistema", label: "Outro sistema" },
+  { value: "whatsapp", label: "WhatsApp e anotações" },
+  { value: "sem_controle", label: "Ainda não tem controle" },
+];
+
 const ESTADOS = [
   { value: "AC", label: "Acre" },
   { value: "AL", label: "Alagoas" },
@@ -56,6 +77,9 @@ export default function FormTesteGratis() {
   // const [interesses, setInteresses] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [areaEmpresa, setAreaEmpresa] = useState("");
+  const [necessidades, setNecessidades] = useState<string[]>([]);
+  const [controleAtual, setControleAtual] = useState("");
 
   // Função para formatar o telefone no padrão (99) 99999-9999 ou (99) 9999-9999
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,20 +120,30 @@ export default function FormTesteGratis() {
   // };
 
   // Envio do formulário
+  const toggleNecessidade = (value: string) => {
+    setNecessidades((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!areaEmpresa || necessidades.length === 0 || !controleAtual) {
+      setErrorMsg("Responda a área, o que precisa organizar e como controla hoje.");
+      return;
+    }
     setLoading(true);
     setErrorMsg(null);
 
-    // Interesses ocultos: envia "Vazio"
     const modulosInteresse = "Vazio";
-    // const modulosInteresse = interesses.length > 0 ? interesses.join(",") : "Vazio";
 
-    // Dados prontos para o payload
     const payload = {
       ...form,
       codigo_promocao: searchParams.get("codigo_promo") || form.codigo_promocao,
       modulos_interesse: modulosInteresse,
+      area_empresa: areaEmpresa,
+      necessidade: necessidades,
+      controle_atual: controleAtual,
     };
 
     try {
@@ -124,7 +158,6 @@ export default function FormTesteGratis() {
       const data = await response.json();
 
       if (response.ok && data?.status === true) {
-        // Redireciona para página de sucesso local
         router.push("/teste-gratis/sucesso");
       } else {
         // Exibe erro retornado pela API ou genérico
@@ -455,7 +488,58 @@ export default function FormTesteGratis() {
       </div>
       */}
 
-      {/* Código Promocional (Oculto ou visível se quiser, mas original era oculto / preenchido internamente) */}
+      <fieldset className="flex flex-col gap-2" disabled={loading}>
+        <legend className="text-body-md font-medium text-text-primary mb-1">Qual a área da empresa?</legend>
+        {AREAS_EMPRESA.map((opcao) => (
+          <label key={opcao.value} className="flex items-center gap-3 cursor-pointer text-body-md text-text-secondary">
+            <input
+              type="radio"
+              name="area_empresa"
+              value={opcao.value}
+              checked={areaEmpresa === opcao.value}
+              onChange={() => setAreaEmpresa(opcao.value)}
+              className="h-4 w-4 accent-primary-500"
+            />
+            {opcao.label}
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2" disabled={loading}>
+        <legend className="text-body-md font-medium text-text-primary mb-1">
+          O que mais precisa organizar agora?
+        </legend>
+        <p className="text-xs text-text-tertiary -mt-1">Pode marcar todas as opções.</p>
+        {NECESSIDADES.map((opcao) => (
+          <label key={opcao.value} className="flex items-center gap-3 cursor-pointer text-body-md text-text-secondary">
+            <input
+              type="checkbox"
+              checked={necessidades.includes(opcao.value)}
+              onChange={() => toggleNecessidade(opcao.value)}
+              className="h-4 w-4 accent-primary-500"
+            />
+            {opcao.label}
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2" disabled={loading}>
+        <legend className="text-body-md font-medium text-text-primary mb-1">Como controla hoje?</legend>
+        {CONTROLES_ATUAIS.map((opcao) => (
+          <label key={opcao.value} className="flex items-center gap-3 cursor-pointer text-body-md text-text-secondary">
+            <input
+              type="radio"
+              name="controle_atual"
+              value={opcao.value}
+              checked={controleAtual === opcao.value}
+              onChange={() => setControleAtual(opcao.value)}
+              className="h-4 w-4 accent-primary-500"
+            />
+            {opcao.label}
+          </label>
+        ))}
+      </fieldset>
+
       <input type="hidden" name="codigo_promocao" value={form.codigo_promocao} />
 
       {/* Botão de Envio */}

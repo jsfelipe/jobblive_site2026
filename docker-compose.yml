@@ -10,10 +10,12 @@ services:
       - .:/app
       - site_node_modules:/app/node_modules
       - site_next:/app/.next
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       NODE_ENV: development
       NEXT_TELEMETRY_DISABLED: "1"
-      # Detecção de arquivos no WSL2
+      TESTE_GRATIS_API_URL: http://host.docker.internal:8001/api/testegratis
       WATCHPACK_POLLING: "true"
       CHOKIDAR_USEPOLLING: "true"
     stdin_open: true
