@@ -8,6 +8,7 @@ import SegmentHero from "../../components/ui/SegmentHero";
 import { segmentosData, getPublishedSegmentos } from "../../config/segmentos";
 import JsonLd from "../../components/seo/JsonLd";
 import contactsData from "../../config/contacts.json";
+import { getSoftwareApplication } from "../../lib/schema";
 import {
   absoluteUrl,
   DEFAULT_OG_IMAGE_HEIGHT,
@@ -103,19 +104,11 @@ export default async function SegmentoPage({ params }: Props) {
     notFound();
   }
 
-  // Gera o Schema de Produto focado no segmento para motores de IA (GEO)
-  const productSchema = {
-    "@type": "Product",
-    "name": `JobbLive — Sistema de Gestão para ${data.name}`,
-    "description": data.metaDescription,
-    "category": "Software de Gestão / ERP",
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "BRL",
-      "price": "0.00",
-      "priceValuedOnly": "false"
-    }
-  };
+  const productSchema = getSoftwareApplication({
+    name: `JobbLive para ${data.name}`,
+    description: data.metaDescription,
+    url: `${getSiteUrl()}/segmentos/${slug}`,
+  });
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-foreground">

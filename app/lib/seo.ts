@@ -34,7 +34,6 @@ export function getMetadataForPath(pathname: string): Metadata {
   return {
     title,
     description,
-    keywords: pageSeo?.keywords || [],
     ...(noindex
       ? {
           robots: {

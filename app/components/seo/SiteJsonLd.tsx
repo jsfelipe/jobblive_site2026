@@ -1,7 +1,8 @@
 import React from "react";
 import contactsData from "../../config/contacts.json";
-import themeData from "../../config/theme.json";
+import seoData from "../../config/seo.json";
 import { absoluteUrl, getSiteUrl } from "../../lib/site";
+import { getSoftwareApplication, LOGO_HEIGHT, LOGO_PATH, LOGO_WIDTH } from "../../lib/schema";
 import JsonLd from "./JsonLd";
 
 /**
@@ -9,8 +10,8 @@ import JsonLd from "./JsonLd";
  */
 export default function SiteJsonLd() {
   const siteUrl = getSiteUrl();
-  const logoPath = themeData.logoLight || "/assets/img/jobb-live-logotipo-light.svg";
   const email = contactsData.email || "contato@jobblive.com.br";
+  const description = seoData["/"].description;
   const sameAs = [
     contactsData.instagram,
     // contactsData.linkedin,
@@ -29,7 +30,9 @@ export default function SiteJsonLd() {
         email,
         logo: {
           "@type": "ImageObject",
-          url: absoluteUrl(logoPath),
+          url: absoluteUrl(LOGO_PATH),
+          width: LOGO_WIDTH,
+          height: LOGO_HEIGHT,
         },
         ...(sameAs.length > 0 ? { sameAs } : {}),
         ...(contactsData.phone
@@ -48,32 +51,19 @@ export default function SiteJsonLd() {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: "JobbLive",
-        description:
-          "Software de gestão para agência de marketing, agência de live marketing e agência de eventos.",
+        description,
         inLanguage: "pt-BR",
         publisher: {
           "@id": `${siteUrl}/#organization`,
         },
       },
       {
-        "@type": "SoftwareApplication",
+        ...getSoftwareApplication({
+          name: "JobbLive",
+          description,
+          url: siteUrl,
+        }),
         "@id": `${siteUrl}/#software`,
-        name: "JobbLive",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        url: siteUrl,
-        description:
-          "Sistema de gestão integrado para agências: projetos, orçamentos, tarefas e financeiro.",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "BRL",
-          description: "Teste grátis de 7 dias",
-          url: absoluteUrl("/teste-gratis"),
-        },
-        provider: {
-          "@id": `${siteUrl}/#organization`,
-        },
       },
     ],
   };

@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "JobbLive - Software de gestão para agência de marketing, agência de live marketing e agência de eventos",
-    "description": "Software de gestão para agência de marketing, agência de live marketing e agência de eventos. Gerencie projetos, financeiro e operação em um único sistema, sem planilhas, sem retrabalho.",
+    "title": "Software de gestão para agências | JobbLive",
+    "description": "Gerencie projetos, orçamentos e financeiro da agência em um só sistema. Teste grátis por 7 dias.",
     "keywords": [
       "software de gestão para agências",
       "gestão de agências de marketing",
@@ -20,7 +20,7 @@
     ]
   },
   "/duvidas": {
-    "title": "JobbLive - Dúvidas Frequentes",
+    "title": "Dúvidas frequentes | JobbLive",
     "description": "Encontre respostas para as principais dúvidas sobre o JobbLive: funcionalidades, emissão de nota fiscal, segurança de dados, suporte e mais.",
     "keywords": [
       "dúvidas jobblive",
@@ -31,7 +31,7 @@
     ]
   },
   "/funcionalidades": {
-    "title": "JobbLive - Funcionalidades",
+    "title": "Funcionalidades para agências | JobbLive",
     "description": "Conheça campanhas, orçamentos, tarefas e financeiro integrado do JobbLive — do briefing ao pagamento do fornecedor, em um só sistema para agências.",
     "keywords": [
       "funcionalidades jobblive",
@@ -42,7 +42,7 @@
     ]
   },
   "/planos": {
-    "title": "JobbLive - Planos e preços",
+    "title": "Planos e preços para agências | JobbLive",
     "description": "Conheça os planos e preços do JobbLive. Gestão de projetos, tarefas e financeiro para agências. Teste grátis por 7 dias.",
     "keywords": [
       "planos jobblive",
@@ -53,7 +53,7 @@
     ]
   },
   "/politica-de-privacidade": {
-    "title": "JobbLive - Política de Privacidade",
+    "title": "Política de Privacidade | JobbLive",
     "description": "Leia a Política de Privacidade do JobbLive. Saiba como coletamos, usamos, armazenamos e protegemos seus dados pessoais de acordo com a LGPD.",
     "keywords": [
       "política de privacidade",
@@ -64,7 +64,7 @@
     ]
   },
   "/sobre": {
-    "title": "JobbLive - Sobre",
+    "title": "Sobre o JobbLive para agências",
     "description": "Conheça a JobbLive, plataforma de gestão criada para dar mais clareza, controle e performance a agências e produtoras.",
     "keywords": [
       "sobre jobblive",
@@ -73,7 +73,7 @@
     ]
   },
   "/termos-de-uso": {
-    "title": "JobbLive - Termos de Uso",
+    "title": "Termos de Uso | JobbLive",
     "description": "Leia os Termos de Uso do JobbLive. Entenda os termos e condições para licenciamento e uso do nosso software de gestão de agências.",
     "keywords": [
       "termos de uso",
@@ -83,7 +83,7 @@
     ]
   },
   "/teste-gratis": {
-    "title": "JobbLive - Teste Grátis",
+    "title": "Teste grátis por 7 dias | JobbLive",
     "description": "Experimente o JobbLive grátis por 7 dias. O software completo de gestão para agências de marketing, live marketing e eventos.",
     "keywords": [
       "teste grátis",
@@ -93,12 +93,23 @@
     ]
   },
   "/teste-gratis/sucesso": {
-    "title": "JobbLive - Solicitação Enviada",
+    "title": "Solicitação enviada | JobbLive",
     "description": "Seus dados foram recebidos com sucesso. Em breve você receberá as instruções para o seu período de testes por e-mail.",
     "keywords": []
   },
+  "/ia": {
+    "title": "IA para financeiro e comercial | JobbLive",
+    "description": "A IA do JobbLive concilia extrato, monta orçamento e importa planilha. A equipe revisa antes de gravar.",
+    "keywords": [
+      "ia para agências",
+      "conciliação bancária com ia",
+      "orçamento com inteligência artificial",
+      "jobblive ia",
+      "mcp jobblive"
+    ]
+  },
   "/links": {
-    "title": "JobbLive - Links Oficiais",
+    "title": "Links oficiais | JobbLive",
     "description": "Acesse os canais oficiais da JobbLive, fale pelo WhatsApp, envie e-mail ou visite o site principal.",
     "keywords": [
       "links jobblive",

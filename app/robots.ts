@@ -1,6 +1,23 @@
 import { MetadataRoute } from "next";
 import { getSiteUrl } from "./lib/site";
 
+const PRIVATE_PATHS = [
+  "/api/",
+  "/admin/",
+  "/teste-gratis/sucesso",
+  "/segmentos/agencia-de-trade-marketing",
+];
+
+const AI_AGENTS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+];
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getSiteUrl();
 
@@ -9,29 +26,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/teste-gratis/sucesso",
-          "/segmentos/agencia-de-publicidade",
-          "/segmentos/agencia-de-trade-marketing",
-        ],
+        disallow: PRIVATE_PATHS,
       },
       {
-        userAgent: [
-          "GPTBot",
-          "ClaudeBot",
-          "Google-Extended",
-          "Applebot-Extended",
-        ],
+        userAgent: AI_AGENTS,
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/teste-gratis/sucesso",
-          "/segmentos/agencia-de-publicidade",
-          "/segmentos/agencia-de-trade-marketing",
-        ],
+        disallow: PRIVATE_PATHS,
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

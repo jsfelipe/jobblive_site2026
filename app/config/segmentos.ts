@@ -126,7 +126,7 @@ export const segmentosData: Record<string, SegmentoData> = {
   "agencia-de-conteudo-digital": {
     slug: "agencia-de-conteudo-digital",
     name: "agência de conteúdo digital",
-    metaTitle: "JobbLive - Software de Gestão para agências de conteúdo digital",
+    metaTitle: "Gestão para agências de conteúdo | JobbLive",
     metaDescription: "Gerencie alto volume de entregas de conteúdo, redes sociais e SEO. Otimize a capacidade do time e meça a lucratividade de cada cliente.",
     heroTitle: "Gerencie o fluxo de criação e a lucratividade da sua agência de conteúdo digital",
     heroSubtitle: "Organize alto volume de posts, copys e designs em um fluxo de trabalho ágil, sabendo exatamente o custo de cada conta.",
@@ -283,7 +283,7 @@ export const segmentosData: Record<string, SegmentoData> = {
   "organizador-de-feiras-e-congressos": {
     slug: "organizador-de-feiras-e-congressos",
     name: "Organizadores de feiras e congressos",
-    metaTitle: "JobbLive - Gestão para feiras, congressos e eventos corporativos",
+    metaTitle: "Gestão para feiras e congressos | JobbLive",
     metaDescription: "Software de gestão para grandes eventos corporativos. Controle a venda de estandes, patrocínios, orçamentos milionários e montagem.",
     heroTitle: "Gerencie o orçamento e a operação de suas feiras e congressos em um único lugar",
     heroSubtitle: "Controle orçamentos complexos de infraestrutura, venda de cotas de patrocínio, contratos de estandes e fluxo de caixa de grandes eventos.",
