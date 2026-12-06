@@ -3,7 +3,8 @@
 import Script from 'next/script'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
-import { GA_ID, pageview as gaPageview } from './ga'
+import { pageview as gaPageview } from './ga'
+import { pageview as adsPageview } from './ads'
 import { GTM_ID, pageview as gtmPageview } from './gtm'
 import { FB_PIXEL_ID, pageview as pixelPageview } from './pixel'
 import { LINKEDIN_PARTNER_ID, pageview as linkedinPageview } from './linkedin'
@@ -17,6 +18,7 @@ export default function Analytics() {
             const queryString = searchParams.toString()
             const url = queryString ? `${pathname}?${queryString}` : pathname
             gaPageview(url)
+            adsPageview(url)
             gtmPageview(url)
             pixelPageview()
             linkedinPageview()
@@ -25,28 +27,6 @@ export default function Analytics() {
 
     return (
         <>
-            {/* Google Analytics 4 */}
-            {GA_ID && (
-                <>
-                    <Script
-                        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-                        strategy="afterInteractive"
-                    />
-                    <Script
-                        id="ga-script"
-                        strategy="afterInteractive"
-                        dangerouslySetInnerHTML={{
-                            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}');
-            `,
-                        }}
-                    />
-                </>
-            )}
-
             {/* GTM Script */}
             {GTM_ID && (
                 <Script

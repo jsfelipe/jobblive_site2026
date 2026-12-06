@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { Suspense } from "react";
 import Analytics from "./lib/tracking/Analytics";
+import { GOOGLE_ADS_ID } from "./lib/tracking/ads";
 import { getMetadataForPath } from "./lib/seo";
 import { getSiteUrl } from "./lib/site";
 import themeData from "./config/theme.json";
@@ -18,6 +19,8 @@ const siteUrl = getSiteUrl();
 const baseMetadata = getMetadataForPath("/");
 
 const gscVerificationId = process.env.NEXT_PUBLIC_GSC_VERIFICATION_ID;
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const googleTagId = gaId || GOOGLE_ADS_ID;
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -66,6 +69,20 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${sofiaExtra.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              ${gaId ? `gtag('config', '${gaId}');` : ""}
+              gtag('config', '${GOOGLE_ADS_ID}');
+            `,
+          }}
+        />
+      </head>
       <body className="antialiased min-h-full flex flex-col" suppressHydrationWarning>
         <SiteJsonLd />
         <Suspense fallback={null}>

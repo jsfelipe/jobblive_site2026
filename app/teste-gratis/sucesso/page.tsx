@@ -4,6 +4,7 @@ import Image from "next/image";
 import contactsData from "../../config/contacts.json";
 import themeData from "../../config/theme.json";
 import { getMetadataForPath } from "../../lib/seo";
+import GoogleAdsSignupConversion from "./GoogleAdsSignupConversion";
 
 export const metadata = getMetadataForPath("/teste-gratis/sucesso");
 
@@ -14,6 +15,7 @@ export default function TesteSucessoPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground justify-between">
+      <GoogleAdsSignupConversion />
 
       {/* Cabeçalho Minimalista */}
       <header className="py-6 px-4 md:px-8 flex justify-center border-b border-border-subtle ">
