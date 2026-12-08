@@ -10,7 +10,7 @@ import JsonLd from "./JsonLd";
  */
 export default function SiteJsonLd() {
   const siteUrl = getSiteUrl();
-  const email = contactsData.email || "contato@jobblive.com.br";
+  const email = contactsData.email || "atendimento@sistemajobb.com.br";
   const description = seoData["/"].description;
   const sameAs = [
     contactsData.instagram,

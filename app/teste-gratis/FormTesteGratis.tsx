@@ -1,7 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        element: HTMLElement,
+        options: {
+          sitekey: string;
+          callback: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        }
+      ) => string;
+      reset: (widgetId: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
 
 // Lista de estados (UF) do Brasil
 const AREAS_EMPRESA = [
@@ -80,6 +98,60 @@ export default function FormTesteGratis() {
   const [areaEmpresa, setAreaEmpresa] = useState("");
   const [necessidades, setNecessidades] = useState<string[]>([]);
   const [controleAtual, setControleAtual] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
+  const resetTurnstile = () => {
+    if (turnstileWidgetId.current && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetId.current);
+    }
+    setTurnstileToken("");
+  };
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) {
+      return;
+    }
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileRef.current || turnstileWidgetId.current) {
+        return;
+      }
+      turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        callback: (token: string) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
+      });
+    };
+
+    const scriptId = "cf-turnstile-script";
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    const onLoad = () => renderWidget();
+
+    if (window.turnstile) {
+      renderWidget();
+    } else if (!script) {
+      script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.addEventListener("load", onLoad);
+      document.body.appendChild(script);
+    } else {
+      script.addEventListener("load", onLoad);
+    }
+
+    return () => {
+      script?.removeEventListener("load", onLoad);
+      if (turnstileWidgetId.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetId.current);
+        turnstileWidgetId.current = null;
+      }
+    };
+  }, [turnstileSiteKey]);
 
   // Função para formatar o telefone no padrão (99) 99999-9999 ou (99) 9999-9999
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -126,16 +198,21 @@ export default function FormTesteGratis() {
     );
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!areaEmpresa || necessidades.length === 0 || !controleAtual) {
       setErrorMsg("Responda a área, o que precisa organizar e como controla hoje.");
+      return;
+    }
+    if (!turnstileToken) {
+      setErrorMsg("Confirme que você não é um robô.");
       return;
     }
     setLoading(true);
     setErrorMsg(null);
 
     const modulosInteresse = "Vazio";
+    const companyWebsite = String(new FormData(e.currentTarget).get("company_website") || "");
 
     const payload = {
       ...form,
@@ -144,6 +221,8 @@ export default function FormTesteGratis() {
       area_empresa: areaEmpresa,
       necessidade: necessidades,
       controle_atual: controleAtual,
+      cf_turnstile_response: turnstileToken,
+      company_website: companyWebsite,
     };
 
     try {
@@ -162,21 +241,24 @@ export default function FormTesteGratis() {
       } else {
         // Exibe erro retornado pela API ou genérico
         setErrorMsg(
-          data?.mensagem || 
+          data?.mensagem ||
+          data?.message ||
           "Ocorreu um erro ao processar seu cadastro. Por favor, revise os dados ou tente novamente."
         );
+        resetTurnstile();
         setLoading(false);
       }
     } catch {
       setErrorMsg(
         "Não foi possível conectar ao servidor. Por favor, verifique sua conexão com a internet e tente novamente."
       );
+      resetTurnstile();
       setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6 w-full max-w-2xl mx-auto">
+    <form onSubmit={handleSubmit} className="relative flex flex-col gap-6 w-full max-w-2xl mx-auto">
       
       {/* Título de seção */}
       <div>
@@ -542,11 +624,28 @@ export default function FormTesteGratis() {
 
       <input type="hidden" name="codigo_promocao" value={form.codigo_promocao} />
 
+      <div className="absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+        <label htmlFor="company_website">Website</label>
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      {turnstileSiteKey ? (
+        <div ref={turnstileRef} />
+      ) : (
+        <p className="text-body-sm text-primary-800">Verificação indisponível no momento.</p>
+      )}
+
       {/* Botão de Envio */}
       <div className="pt-2">
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !turnstileToken}
           className="btn-primary py-3.5 px-8 flex items-center justify-center gap-2 rounded-md font-normal transition duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-body-md select-none bg-primary-500 text-white hover:bg-primary-400"
         >
           {loading ? (
