@@ -100,7 +100,7 @@ export default function PlanosCards() {
                 href="/teste-gratis"
                 className="w-full btn btn-lg btn-primary flex items-center justify-center gap-2 font-normal border-0 transition-colors duration-200"
               >
-                <span>Assinar agora</span>
+                <span>Teste Grátis</span>
                 <ArrowRight className="size-4" weight="bold" />
               </Link>
               <p className="text-xs text-center mt-3 font-sans text-foreground/50">
@@ -175,7 +175,7 @@ export default function PlanosCards() {
                 href="/teste-gratis"
                 className="w-full btn btn-lg bg-secondary-900 text-white hover:bg-secondary-800 flex items-center justify-center gap-2 font-normal border-0 transition-colors duration-200"
               >
-                <span>Assinar agora</span>
+                <span>Teste Grátis</span>
                 <ArrowRight className="size-4" weight="bold" />
               </Link>
               <p className="text-xs text-center mt-3 font-sans text-white/70">
